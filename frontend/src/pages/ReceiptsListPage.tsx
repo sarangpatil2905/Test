@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Search, List, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -35,6 +35,20 @@ const mockReceipts: Receipt[] = [
 
 const ReceiptsListPage = () => {
     const navigate = useNavigate();
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const handleUploadClick = () => {
+        fileInputRef.current?.click(); // trigger hidden input
+    };
+
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files.length > 0) {
+            const file = e.target.files[0];
+            // Optional: you can store the file in state or context if needed
+            // For now, we just navigate after selection
+            navigate("/receiptform");
+        }
+    };
     return (
         <div className="min-h-screen bg-gray-50">
 
@@ -69,45 +83,44 @@ const ReceiptsListPage = () => {
 
                 <Card className="rounded-2xl shadow-sm border border-gray-200 bg-white">
                     <CardHeader className="flex flex-row items-center justify-between pb-3">
-
-                        {/* Left Section */}
                         <div className="flex items-center gap-4">
                             <Button className="bg-[#252525] text-white px-4 py-1.5 rounded-xl text-sm hover:bg-[#333]">
                                 NEW
                             </Button>
-
                             <CardTitle className="text-[17px] font-semibold text-gray-900">
                                 Receipts
                             </CardTitle>
                         </div>
 
-                        {/* Right Section: Search + Toggles + Upload */}
                         <div className="flex items-center gap-3">
-
-                            {/* Search Icon */}
                             <button className="p-2 rounded-lg border border-gray-200 hover:bg-gray-100">
                                 <Search size={18} />
                             </button>
-
-                            {/* List View */}
                             <button className="p-2 rounded-lg border border-gray-200 hover:bg-gray-100">
                                 <List size={18} />
                             </button>
-
-                            {/* Grid View */}
                             <button className="p-2 rounded-lg border border-gray-200 hover:bg-gray-100">
                                 <LayoutGrid size={18} />
                             </button>
 
                             {/* Upload Receipt */}
-                            <Button className="bg-[#06D6A0] text-white px-4 py-2 rounded-xl text-sm hover:bg-[#0ecf96]"
-                                onClick={() => navigate("/receiptform")}>
+                            <Button
+                                className="bg-[#06D6A0] text-white px-4 py-2 rounded-xl text-sm hover:bg-[#0ecf96]"
+                                onClick={handleUploadClick}
+                            >
                                 Upload Receipt
                             </Button>
 
+                            {/* Hidden file input */}
+                            <input
+                                type="file"
+                                accept="image/*"
+                                ref={fileInputRef}
+                                style={{ display: "none" }}
+                                onChange={handleFileChange}
+                            />
                         </div>
                     </CardHeader>
-
                     <CardContent>
 
                         {/* Table */}
