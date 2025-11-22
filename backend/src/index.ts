@@ -2,6 +2,7 @@ import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './routes/auth';
+import receiptDraftRouter from './routes/receiptDraft';
 
 dotenv.config();
 
@@ -22,7 +23,7 @@ app.get('/', (req: Request, res: Response) => {
 
 //Routes
 app.use('/api', authRoutes); // Add this line
-
+app.use('/api/operations', receiptDraftRouter);
 // Global Error Handler
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error(err.stack);
