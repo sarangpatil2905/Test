@@ -1,0 +1,8 @@
+python-dotenv
+pathlib
+urllib3
+google
+google-genai
+Flask
+flask-cors
+werkzeug
