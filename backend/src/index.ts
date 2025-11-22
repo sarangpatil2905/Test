@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 import authRoutes from './routes/auth';
 import receiptDraftRouter from './routes/receiptDraft';
 import validateRouter from './routes/validate';
-
+import productRouter from './routes/product';
 
 dotenv.config();
 
@@ -27,6 +27,7 @@ app.get('/', (req: Request, res: Response) => {
 app.use('/api', authRoutes); // Add this line
 app.use('/api/operations', receiptDraftRouter);
 app.use('/api/operations', validateRouter);
+app.use('/api/products', productRouter);
 // Global Error Handler
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error(err.stack);
