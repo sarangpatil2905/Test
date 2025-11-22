@@ -13,6 +13,8 @@ import DeliveryListPage from "./pages/DeliveryListPage";
 import DeliveryFormPage from "./pages/DeliveryFormPage";
 import StockPage from "./pages/stock";
 import MoveHistoryPage from "./pages/MoveHistory";
+import Warehouse from "./pages/WareHouse";
+import Location from "./pages/Location";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -32,6 +34,8 @@ const App = () => (
           <Route path="/deliveryform" element={<DeliveryFormPage />} />
           <Route path="/stock" element={<StockPage />} />
           <Route path="/movehistory" element={<MoveHistoryPage />} />
+          <Route path="/warehouse" element={<Warehouse />} />
+          <Route path="/location" element={<Location />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

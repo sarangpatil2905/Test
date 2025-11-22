@@ -2,6 +2,8 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+
 
 // Mock Data
 interface DashboardStats {
@@ -46,10 +48,18 @@ const dashboardData: DashboardStats = {
     ],
 };
 
+
+
+
 const Dashboard: React.FC = () => {
     const stats = dashboardData;
     const navigate = useNavigate();
+    const [settingsOpen, setSettingsOpen] = useState(false);
 
+    const handleSelect = (path: string) => {
+        setSettingsOpen(false);
+        navigate(path);
+    };
     return (
         <div className="min-h-screen bg-gray-50">
 
@@ -68,6 +78,7 @@ const Dashboard: React.FC = () => {
 
                     {/* Navigation Buttons */}
                     <div className="flex items-center gap-8 text-[14px] font-medium text-gray-700">
+
                         <button
                             className="hover:text-black transition"
                             onClick={() => navigate("/dashboard")}
@@ -96,18 +107,40 @@ const Dashboard: React.FC = () => {
                             Move History
                         </button>
 
-                        <button
-                            className="hover:text-black transition"
-                            onClick={() => navigate("/settings")}
-                        >
-                            Settings
-                        </button>
+                        {/* Settings Dropdown */}
+                        <div className="relative">
+                            <button
+                                className="hover:text-black transition flex items-center gap-1"
+                                onClick={() => setSettingsOpen(!settingsOpen)}
+                            >
+                                Settings
+                                <span className="inline-block w-3 h-3 border-t border-r border-gray-700 rotate-45 mt-1"></span>
+                            </button>
+
+                            {settingsOpen && (
+                                <div className="absolute right-0 mt-2 w-36 bg-white border border-gray-200 rounded-md shadow-lg z-[200]">
+                                    <button
+                                        className="w-full text-left px-4 py-2 hover:bg-gray-100 transition"
+                                        onClick={() => handleSelect("/warehouse")}
+                                    >
+                                        Warehouse
+                                    </button>
+                                    <button
+                                        className="w-full text-left px-4 py-2 hover:bg-gray-100 transition"
+                                        onClick={() => handleSelect("/location")}
+                                    >
+                                        Location
+                                    </button>
+                                </div>
+                            )}
+                        </div>
 
                         {/* Hamburger/Menu Icon */}
                         <button className="px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition flex items-center gap-2">
                             <span className="w-5 h-[2px] bg-gray-700"></span>
                             <span className="w-5 h-[2px] bg-gray-700"></span>
                         </button>
+
                     </div>
                 </div>
             </nav>

@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 
-// 📦 Define the data structure for a Delivery Order
 interface DeliveryOrder {
     reference: string;
     from: string;
@@ -14,12 +13,11 @@ interface DeliveryOrder {
     status: string;
 }
 
-// 📦 Mock data for Delivery Orders (Outbound)
 const mockDeliveryOrders: DeliveryOrder[] = [
     {
         reference: "WH/OUT/0001",
         from: "WH/Stock1",
-        to: "vendor", // Note: Swapped 'From' and 'To' compared to Receipts
+        to: "vendor",
         contact: "Azure Interior",
         scheduleDate: "—",
         status: "Ready",
@@ -38,13 +36,12 @@ const mockDeliveryOrders: DeliveryOrder[] = [
 const DeliveryListPage = () => {
     const navigate = useNavigate();
 
-    // 💡 Helper function to determine the status color
     const getStatusColor = (status: string) => {
         switch (status) {
             case "Ready":
-                return "text-[#06D6A0]"; // Green
+                return "text-[#06D6A0]";
             case "Done":
-                return "text-[#377dff]"; // Blue
+                return "text-[#377dff]";
             default:
                 return "text-gray-700";
         }
