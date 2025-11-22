@@ -1,11 +1,13 @@
-require('dotenv').config();
-const { createClient } = require('@supabase/supabase-js');
+import dotenv from 'dotenv';
+import { createClient } from '@supabase/supabase-js';
+
+dotenv.config();
 
 /*
   IMPORTANT:
-  SUPABASE_SERVICE_ROLE_KEY must be used here, 
+  SUPABASE_SERVICE_ROLE_KEY must be used here,
   not the public anon key, because this backend
-  will perform writes that bypass RLS.
+  performs privileged writes bypassing RLS.
 */
 
 const supabaseUrl = process.env.SUPABASE_URL;
@@ -15,11 +17,9 @@ if (!supabaseUrl || !serviceRoleKey) {
   throw new Error('Missing Supabase URL or SERVICE ROLE Key in .env file');
 }
 
-const supabase = createClient(supabaseUrl, serviceRoleKey, {
+export const supabase = createClient(supabaseUrl, serviceRoleKey, {
   auth: {
     autoRefreshToken: false,
     persistSession: false,
-  }
+  },
 });
-
-module.exports = supabase;

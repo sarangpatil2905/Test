@@ -1,2 +1,8 @@
 .env
 node_modules
+# Build output
+dist/
+build/
+
+# TypeScript build artifacts
+*.tsbuildinfo
