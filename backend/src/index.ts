@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import authRoutes from './routes/auth';
 
 dotenv.config();
 
@@ -18,6 +19,9 @@ app.use(express.json());
 app.get('/', (req: Request, res: Response) => {
   res.json({ message: 'StockMaster API is Live 🚀' });
 });
+
+//Routes
+app.use('/api', authRoutes); // Add this line
 
 // Global Error Handler
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
