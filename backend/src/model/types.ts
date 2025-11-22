@@ -100,6 +100,7 @@ export interface StockLedger {
   reference_type: LedgerRef;
   reference_id?: string;
   created_by?: string;
+  reason?: string; 
   created_at: string;
 }
 
