@@ -5,29 +5,51 @@ import { useNavigate } from 'react-router-dom';
 
 // Mock Data
 interface DashboardStats {
-    receipt: { toReceive: number; late: number; operations: number };
-    delivery: { toDeliver: number; late: number; waiting: number; operations: number };
+    receipt: { toReceive: number; late: number; operations: number; awaitingQC: number; totalProductLines: number; vendorsInvolved: number; lastReceipt: string };
+    delivery: { toDeliver: number; late: number; waiting: number; operations: number; totalProductLines: number; customersInvolved: number; lastDelivery: string };
+    history: { status: string; title: string; time: string; desc: string }[];
 }
 
-const mockStats: DashboardStats = {
-    receipt: { toReceive: 4, late: 1, operations: 6 },
-    delivery: { toDeliver: 4, late: 1, waiting: 2, operations: 6 },
+// Centralized Data
+const dashboardData: DashboardStats = {
+    receipt: {
+        toReceive: 4,
+        late: 1,
+        operations: 6,
+        awaitingQC: 2,
+        totalProductLines: 14,
+        vendorsInvolved: 3,
+        lastReceipt: "Feb 18",
+    },
+    delivery: {
+        toDeliver: 4,
+        late: 1,
+        waiting: 2,
+        operations: 6,
+        totalProductLines: 12,
+        customersInvolved: 5,
+        lastDelivery: "Feb 17",
+    },
+    history: [
+        {
+            status: "done",
+            title: "Receipt Completed • PO-1023",
+            time: "2 hours ago",
+            desc: "Received 12 units of SS Bolt M8 into Main Warehouse",
+        },
+        {
+            status: "waiting",
+            title: "Pending Putaway • Receipt RCP-5541",
+            time: "4 hours ago",
+            desc: "5 cartons scanned but not yet stored",
+        },
+    ],
 };
 
 const Dashboard: React.FC = () => {
-    const stats = mockStats;
-
-    const receiptDetails = [
-        { label: 'Late', value: stats.receipt.late },
-        { label: 'Operations', value: stats.receipt.operations },
-    ];
-
-    const deliveryDetails = [
-        { label: 'Late', value: stats.delivery.late },
-        { label: 'Waiting', value: stats.delivery.waiting },
-        { label: 'Operations', value: stats.delivery.operations },
-    ];
+    const stats = dashboardData;
     const navigate = useNavigate();
+
     return (
         <div className="min-h-screen bg-gray-50">
 
@@ -45,7 +67,8 @@ const Dashboard: React.FC = () => {
 
                     <div className="flex items-center gap-8 text-[14px] font-medium text-gray-700">
                         <button className="hover:text-black transition">Operations</button>
-                        <button className="hover:text-black transition">Stock</button>
+                        <button className="hover:text-black transition"
+                            onClick={() => navigate('/stock')}>Stock</button>
                         <button className="hover:text-black transition">Move History</button>
                         <button className="hover:text-black transition">Settings</button>
                         <button className="px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition flex items-center gap-2">
@@ -54,13 +77,13 @@ const Dashboard: React.FC = () => {
                         </button>
                     </div>
                 </div>
-            </nav>
+            </nav >
 
             {/* Main Grid */}
-            <main className="grid grid-cols-1 md:grid-cols-2 p-6 gap-6">
+            < main className="grid grid-cols-1 md:grid-cols-2 p-6 gap-6" >
 
-                {/* --- Receipt Card --- */}
-                <Card className="rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col">
+                {/* Receipt Card */}
+                < Card className="rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col" >
                     <CardHeader className="pb-2">
                         <CardTitle className="text-[15px] font-semibold text-gray-900 flex items-center gap-2">
                             Receipt
@@ -71,57 +94,46 @@ const Dashboard: React.FC = () => {
                         <div className="space-y-4">
                             <div className="text-sm text-gray-600 grid grid-cols-2 gap-y-3 gap-x-10">
                                 <div>
-                                    {/* Big Number */}
                                     <div className="text-4xl font-semibold tracking-tight text-gray-900">
                                         {stats.receipt.toReceive}
                                     </div>
-                                    <div className="text-gray-500 text-sm leading-none">
-                                        to receive
-                                    </div>
+                                    <div className="text-gray-500 text-sm leading-none">to receive</div>
                                 </div>
-                                <div >
+                                <div>
                                     <ul className="text-sm text-gray-600 grid gap-y-3">
                                         <li className="flex justify-between">
                                             <span>Late / Overdue</span>
                                             <span className="font-medium text-gray-900">{stats.receipt.late}</span>
                                         </li>
-
                                         <li className="flex justify-between">
                                             <span>Awaiting QC</span>
-                                            <span className="font-medium text-gray-900">2</span> {/* Hardcoded */}
+                                            <span className="font-medium text-gray-900">{stats.receipt.awaitingQC}</span>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                             <div className="h-px bg-gray-100 my-2" />
 
-                            {/* Enhanced DB-driven fields */}
                             <ul className="text-sm text-gray-600 grid grid-cols-2 gap-y-3 gap-x-10">
-
                                 <li className="flex justify-between">
                                     <span>Total Product Lines</span>
-                                    <span className="font-medium text-gray-900">14</span> {/* Hardcoded */}
+                                    <span className="font-medium text-gray-900">{stats.receipt.totalProductLines}</span>
                                 </li>
-
                                 <li className="flex justify-between">
                                     <span>Vendors Involved</span>
-                                    <span className="font-medium text-gray-900">3</span> {/* Hardcoded */}
+                                    <span className="font-medium text-gray-900">{stats.receipt.vendorsInvolved}</span>
                                 </li>
-
                                 <li className="flex justify-between">
                                     <span>Ops This Week</span>
                                     <span className="font-medium text-gray-900">{stats.receipt.operations}</span>
                                 </li>
-
                                 <li className="flex justify-between">
                                     <span>Last Receipt</span>
-                                    <span className="font-medium text-gray-900">Feb 18</span> {/* Hardcoded */}
+                                    <span className="font-medium text-gray-900">{stats.receipt.lastReceipt}</span>
                                 </li>
-
                             </ul>
                         </div>
 
-                        {/* Bottom Button */}
                         <div className="pt-4 mt-4">
                             <Button
                                 className="w-full rounded-xl bg-[#252525] text-white py-2.5 text-[14px] hover:bg-[#333] transition"
@@ -129,13 +141,12 @@ const Dashboard: React.FC = () => {
                             >
                                 View Receipt
                             </Button>
-
                         </div>
                     </CardContent>
-                </Card>
+                </Card >
 
-                {/* --- Delivery Card --- */}
-                <Card className="rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col">
+                {/* Delivery Card */}
+                < Card className="rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col" >
                     <CardHeader className="pb-2">
                         <CardTitle className="text-[15px] font-semibold text-gray-900 flex items-center gap-2">
                             Delivery
@@ -146,22 +157,17 @@ const Dashboard: React.FC = () => {
                         <div className="space-y-4">
                             <div className="text-sm text-gray-600 grid grid-cols-2 gap-y-3 gap-x-10">
                                 <div>
-                                    {/* Big Number */}
                                     <div className="text-4xl font-semibold tracking-tight text-gray-900">
                                         {stats.delivery.toDeliver}
                                     </div>
-                                    <div className="text-gray-500 text-sm leading-none">
-                                        to deliver
-                                    </div>
-
+                                    <div className="text-gray-500 text-sm leading-none">to deliver</div>
                                 </div>
-                                <div >
+                                <div>
                                     <ul className="text-sm text-gray-600 grid gap-y-3">
                                         <li className="flex justify-between">
                                             <span>Late / Overdue</span>
                                             <span className="font-medium text-gray-900">{stats.delivery.late}</span>
                                         </li>
-
                                         <li className="flex justify-between">
                                             <span>Waiting</span>
                                             <span className="font-medium text-gray-900">{stats.delivery.waiting}</span>
@@ -171,34 +177,26 @@ const Dashboard: React.FC = () => {
                             </div>
                             <div className="h-px bg-gray-100 my-2" />
 
-                            {/* Enhanced DB-driven fields */}
                             <ul className="text-sm text-gray-600 grid grid-cols-2 gap-y-3 gap-x-10">
-
-
                                 <li className="flex justify-between">
                                     <span>Total Product Lines</span>
-                                    <span className="font-medium text-gray-900">12</span>
+                                    <span className="font-medium text-gray-900">{stats.delivery.totalProductLines}</span>
                                 </li>
-
                                 <li className="flex justify-between">
                                     <span>Customers Involved</span>
-                                    <span className="font-medium text-gray-900">5</span>
+                                    <span className="font-medium text-gray-900">{stats.delivery.customersInvolved}</span>
                                 </li>
-
                                 <li className="flex justify-between">
                                     <span>Ops This Week</span>
                                     <span className="font-medium text-gray-900">{stats.delivery.operations}</span>
                                 </li>
-
                                 <li className="flex justify-between">
                                     <span>Last Delivery</span>
-                                    <span className="font-medium text-gray-900">Feb 17</span>
+                                    <span className="font-medium text-gray-900">{stats.delivery.lastDelivery}</span>
                                 </li>
                             </ul>
-
                         </div>
 
-                        {/* Bottom Button */}
                         <div className="pt-4 mt-4">
                             <Button
                                 className="w-full rounded-xl bg-[#252525] text-white py-2.5 text-[14px] hover:bg-[#333] transition"
@@ -208,47 +206,28 @@ const Dashboard: React.FC = () => {
                             </Button>
                         </div>
                     </CardContent>
-                </Card>
+                </Card >
 
-            </main>
+            </main >
 
             {/* History Timeline */}
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 px-4">
+            < div className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 px-4 mt-6" >
                 <Card className="rounded-2xl shadow-sm border border-gray-200 bg-white hover:shadow-md transition-all">
                     <CardHeader>
                         <CardTitle className="text-lg font-semibold">History Timeline</CardTitle>
                     </CardHeader>
 
                     <CardContent className="space-y-6">
-
-                        {/* Timeline Item */}
-                        {[
-                            {
-                                status: "done",
-                                title: "Receipt Completed • PO-1023",
-                                time: "2 hours ago",
-                                desc: "Received 12 units of SS Bolt M8 into Main Warehouse",
-                            },
-                            {
-                                status: "waiting",
-                                title: "Pending Putaway • Receipt RCP-5541",
-                                time: "4 hours ago",
-                                desc: "5 cartons scanned but not yet stored",
-                            },
-
-                        ].map((item, idx) => (
+                        {stats.history.map((item, idx) => (
                             <div key={idx} className="flex items-start gap-4">
-
-                                {/* Status Dot */}
                                 <div
                                     className={`
-    w-3 h-3 rounded-full mt-1
-    ${item.status === "done" ? "bg-[#00CA4E]" : ""}
-    ${item.status === "assigned" ? "bg-[#FFBD44]" : ""}
-    ${item.status === "waiting" ? "bg-[#FF605C]" : ""}
-  `}
+                                        w-3 h-3 rounded-full mt-1
+                                        ${item.status === "done" ? "bg-[#00CA4E]" : ""}
+                                        ${item.status === "assigned" ? "bg-[#FFBD44]" : ""}
+                                        ${item.status === "waiting" ? "bg-[#FF605C]" : ""}
+                                    `}
                                 />
-                                {/* Content */}
                                 <div className="flex-1">
                                     <div className="font-medium text-gray-900">{item.title}</div>
                                     <div className="text-xs text-gray-500">{item.time}</div>
@@ -256,10 +235,9 @@ const Dashboard: React.FC = () => {
                                 </div>
                             </div>
                         ))}
-
                     </CardContent>
                 </Card>
-            </div>
+            </div >
 
         </div >
     );

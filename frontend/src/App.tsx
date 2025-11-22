@@ -10,7 +10,8 @@ import Dashboard from "./pages/DashBoard";
 import ReceiptsListPage from "./pages/ReceiptsListPage";
 import ReceiptFormPage from "./pages/ReceiptFormPage";
 import DeliveryListPage from "./pages/DeliveryListPage";
-
+import DeliveryFormPage from "./pages/DeliveryFormPage";
+import StockPage from "./pages/stock";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -27,6 +28,8 @@ const App = () => (
           <Route path="/receipt" element={<ReceiptsListPage />} />
           <Route path="/receiptform" element={<ReceiptFormPage />} />
           <Route path="/delivery" element={<DeliveryListPage />} />
+          <Route path="/deliveryform" element={<DeliveryFormPage />} />
+          <Route path="/stock" element={<StockPage />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
