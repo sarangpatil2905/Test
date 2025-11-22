@@ -7,6 +7,9 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/DashBoard";
+import ReceiptsListPage from "./pages/ReceiptsListPage";
+import ReceiptFormPage from "./pages/ReceiptFormPage";
+import DeliveryListPage from "./pages/DeliveryListPage";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +24,9 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/receipt" element={<ReceiptsListPage />} />
+          <Route path="/receiptform" element={<ReceiptFormPage />} />
+          <Route path="/delivery" element={<DeliveryListPage />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useNavigate } from 'react-router-dom';
 
 // Mock Data
 interface DashboardStats {
@@ -26,7 +27,7 @@ const Dashboard: React.FC = () => {
         { label: 'Waiting', value: stats.delivery.waiting },
         { label: 'Operations', value: stats.delivery.operations },
     ];
-
+    const navigate = useNavigate();
     return (
         <div className="min-h-screen bg-gray-50">
 
@@ -124,9 +125,11 @@ const Dashboard: React.FC = () => {
                         <div className="pt-4 mt-4">
                             <Button
                                 className="w-full rounded-xl bg-[#252525] text-white py-2.5 text-[14px] hover:bg-[#333] transition"
+                                onClick={() => navigate("/receipt")}
                             >
-                                Upload Receipt
+                                View Receipt
                             </Button>
+
                         </div>
                     </CardContent>
                 </Card>
@@ -199,6 +202,7 @@ const Dashboard: React.FC = () => {
                         <div className="pt-4 mt-4">
                             <Button
                                 className="w-full rounded-xl bg-[#252525] text-white py-2.5 text-[14px] hover:bg-[#333] transition"
+                                onClick={() => navigate("/delivery")}
                             >
                                 Create Dispatch Order
                             </Button>
