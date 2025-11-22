@@ -57,6 +57,7 @@ const Dashboard: React.FC = () => {
             <nav className="w-full bg-white sticky top-0 z-[100] border-b border-gray-100 shadow-xs">
                 <div className="mx-auto flex items-center justify-around p-2">
 
+                    {/* Logo */}
                     <div className="text-[20px] font-semibold tracking-tight flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#6CCFF6]"></span>
                         <span className="w-2.5 h-2.5 rounded-full bg-[#FFD166]"></span>
@@ -65,19 +66,51 @@ const Dashboard: React.FC = () => {
                         <span>StockMaster</span>
                     </div>
 
+                    {/* Navigation Buttons */}
                     <div className="flex items-center gap-8 text-[14px] font-medium text-gray-700">
-                        <button className="hover:text-black transition">Operations</button>
-                        <button className="hover:text-black transition"
-                            onClick={() => navigate('/stock')}>Stock</button>
-                        <button className="hover:text-black transition">Move History</button>
-                        <button className="hover:text-black transition">Settings</button>
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/dashboard")}
+                        >
+                            Dashboard
+                        </button>
+
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/operations")}
+                        >
+                            Operations
+                        </button>
+
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/stock")}
+                        >
+                            Products
+                        </button>
+
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/movehistory")}
+                        >
+                            Move History
+                        </button>
+
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/settings")}
+                        >
+                            Settings
+                        </button>
+
+                        {/* Hamburger/Menu Icon */}
                         <button className="px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition flex items-center gap-2">
                             <span className="w-5 h-[2px] bg-gray-700"></span>
                             <span className="w-5 h-[2px] bg-gray-700"></span>
                         </button>
                     </div>
                 </div>
-            </nav >
+            </nav>
 
             {/* Main Grid */}
             < main className="grid grid-cols-1 md:grid-cols-2 p-6 gap-6" >

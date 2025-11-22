@@ -54,9 +54,10 @@ const DeliveryListPage = () => {
         <div className="min-h-screen bg-gray-50">
 
             {/* Navbar - Kept consistent with the Receipts Page */}
-            <nav className="w-full bg-white sticky top-0 z-100 border-b border-gray-100 shadow-xs">
+            <nav className="w-full bg-white sticky top-0 z-[100] border-b border-gray-100 shadow-xs">
                 <div className="mx-auto flex items-center justify-around p-2">
 
+                    {/* Logo */}
                     <div className="text-[20px] font-semibold tracking-tight flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#6CCFF6]"></span>
                         <span className="w-2.5 h-2.5 rounded-full bg-[#FFD166]"></span>
@@ -65,12 +66,44 @@ const DeliveryListPage = () => {
                         <span>StockMaster</span>
                     </div>
 
+                    {/* Navigation Buttons */}
                     <div className="flex items-center gap-8 text-[14px] font-medium text-gray-700">
-                        <button className="hover:text-black transition">Dashboard</button>
-                        <button className="hover:text-black transition text-black font-bold border-b-2 border-black">Operations</button> {/* Highlighted Operations */}
-                        <button className="hover:text-black transition">Products</button>
-                        <button className="hover:text-black transition">Move History</button>
-                        <button className="hover:text-black transition">Settings</button>
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/dashboard")}
+                        >
+                            Dashboard
+                        </button>
+
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/operations")}
+                        >
+                            Operations
+                        </button>
+
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/stock")}
+                        >
+                            Products
+                        </button>
+
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/movehistory")}
+                        >
+                            Move History
+                        </button>
+
+                        <button
+                            className="hover:text-black transition"
+                            onClick={() => navigate("/settings")}
+                        >
+                            Settings
+                        </button>
+
+                        {/* Hamburger/Menu Icon */}
                         <button className="px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition flex items-center gap-2">
                             <span className="w-5 h-[2px] bg-gray-700"></span>
                             <span className="w-5 h-[2px] bg-gray-700"></span>
